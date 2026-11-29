@@ -78,18 +78,18 @@
     <div><span class="no mono">02</span><h3 data-i18n="what.2h">규칙 파일</h3><p data-i18n="what.2p">폴더마다 있는 AGENTS.md가 그 자리의 규칙입니다. 위 폴더의 규칙은 아래 폴더로 저절로 이어집니다.</p></div>
     <div><span class="no mono">03</span><h3 data-i18n="what.3h">에이전트와 창</h3><p data-i18n="what.3p">Claude Code와 Codex가 실제로 일하는 손입니다. IRIS 창은 그 세션 여러 개를 한 화면에서 지휘합니다.</p></div>
   </div>
-  <!-- 그림 A1 직업별 폴더 나무(2026-11-11 채택). 직업 = 설치기 presets.json 7종, R 번호는 직업 순서(R01 교사 … R07 작가 — 사용자 지정). 나무는 figures.js 가 그린다 -->
+  <!-- 그림 A1 직업별 폴더 나무(2026-11-11 채택). 직업 = 설치기 presets.json 7종, 직업의 차례 = 이름의 가나다순(2026-11-29 사용자 결정 — 어느 직업도 앞세우지 않는다), 처음에는 아무 직업도 고르지 않은 공통 구조. 나무는 figures.js 가 그린다 -->
   <div class="fig" id="folders">
     <h3 data-i18n="jt.h">내 일에 맞춘 폴더를 비서와 함께 만듭니다</h3>
-    <p class="lead" data-i18n="jt.lead">설치를 마치면 비서가 하시는 일을 여쭤 보고 역할(R) → 분야(D) → 프로젝트(P) 폴더를 함께 만듭니다. 폴더마다 규칙 파일이 하나씩 들어가고, 이름은 언제든 고칠 수 있습니다. 아래는 직업별 본보기입니다.</p>
+    <p class="lead" data-i18n="jt.lead">설치를 마치면 비서가 하시는 일을 여쭤 보고 역할(R) → 분야(D) → 프로젝트(P) 폴더를 함께 만듭니다. 폴더마다 규칙 파일이 하나씩 들어가고, 이름은 언제든 고칠 수 있습니다. 아래에서 직업을 누르면 본보기가 보입니다.</p>
     <div class="jt-jobs" id="jt-jobs" role="group" aria-label="직업 고르기">
-      <button type="button" data-job="0" aria-pressed="true" data-i18n="jt.j0">교사</button>
-      <button type="button" data-job="1" aria-pressed="false" data-i18n="jt.j1">연구자</button>
+      <button type="button" data-job="0" aria-pressed="false" data-i18n="jt.j3">개발자</button>
+      <button type="button" data-job="1" aria-pressed="false" data-i18n="jt.j0">교사</button>
       <button type="button" data-job="2" aria-pressed="false" data-i18n="jt.j2">사업가</button>
-      <button type="button" data-job="3" aria-pressed="false" data-i18n="jt.j3">개발자</button>
-      <button type="button" data-job="4" aria-pressed="false" data-i18n="jt.j4">직장인</button>
-      <button type="button" data-job="5" aria-pressed="false" data-i18n="jt.j5">학생</button>
-      <button type="button" data-job="6" aria-pressed="false" data-i18n="jt.j6">작가</button>
+      <button type="button" data-job="3" aria-pressed="false" data-i18n="jt.j1">연구자</button>
+      <button type="button" data-job="4" aria-pressed="false" data-i18n="jt.j6">작가</button>
+      <button type="button" data-job="5" aria-pressed="false" data-i18n="jt.j4">직장인</button>
+      <button type="button" data-job="6" aria-pressed="false" data-i18n="jt.j5">학생</button>
     </div>
     <div class="jt">
       <div class="jt-tree" id="jt-tree" aria-live="polite"></div>
@@ -170,7 +170,7 @@
     <div>
       <span class="no mono">01</span>
       <h3 data-i18n="hood.1h">일의 지도</h3>
-      <p data-i18n="hood.1p">폴더마다 있는 규칙 파일의 머리말을 읽어, 무엇이 어디 있고 무엇이 무엇과 이어지는지를 지도(온톨로지)로 정리합니다. 폴더를 만들거나 옮기면 지도도 다시 그립니다. 비서는 "지난 학기 평가 계획 어디 있지?", "이 양식의 원본은?"을 이 지도에 물어 바로 찾아갑니다.</p>
+      <p data-i18n="hood.1p">폴더마다 있는 규칙 파일의 머리말을 읽어, 무엇이 어디 있고 무엇이 무엇과 이어지는지를 지도(온톨로지)로 정리합니다. 폴더를 만들거나 옮기면 지도도 다시 그립니다. 비서는 "지난 프로젝트의 계획서는 어디 있지?", "이 양식의 원본은?"을 이 지도에 물어 바로 찾아갑니다.</p>
       <div class="fig-mini">
         <svg viewBox="0 0 420 168" role="img" aria-label="역할 → 분야 → 프로젝트로 이어지는 일의 지도와 원본 연결 예시">
           <g fill="none" stroke="rgba(238,236,243,.22)" stroke-width="1">
@@ -186,12 +186,12 @@
             <rect x="300" y="56" width="88" height="28" rx="7" stroke="#bdb8ff"/>
             <rect x="300" y="110" width="88" height="28" rx="7"/>
           </g>
-          <text x="44" y="88" text-anchor="middle" data-i18n="hood.m1">교사</text>
-          <text x="188" y="48" text-anchor="middle" data-i18n="hood.m2">수업</text>
+          <text x="44" y="88" text-anchor="middle" data-i18n="hood.m1">사업 운영</text>
+          <text x="188" y="48" text-anchor="middle" data-i18n="hood.m2">행사 운영</text>
           <text x="188" y="128" text-anchor="middle" data-i18n="hood.m3">업무</text>
-          <text x="344" y="30" text-anchor="middle" data-i18n="hood.m4">물리학 1학기</text>
-          <text x="344" y="74" text-anchor="middle" data-i18n="hood.m5">물리학 2학기</text>
-          <text x="344" y="128" text-anchor="middle" data-i18n="hood.m6">평가 양식</text>
+          <text x="344" y="30" text-anchor="middle" data-i18n="hood.m4">설명회 2025년</text>
+          <text x="344" y="74" text-anchor="middle" data-i18n="hood.m5">설명회 2026년</text>
+          <text x="344" y="128" text-anchor="middle" data-i18n="hood.m6">결과 보고 양식</text>
           <text class="t-acc" x="344" y="101" text-anchor="middle" data-i18n="hood.m7">이 양식이 원본</text>
           <text class="t-dim" x="44" y="118" text-anchor="middle" data-i18n="hood.mr">역할</text>
           <text class="t-dim" x="188" y="160" text-anchor="middle" data-i18n="hood.md">분야</text>
