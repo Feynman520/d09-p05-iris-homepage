@@ -34,10 +34,12 @@ const DASH = {
         { group: '공개 금지 검사', name: '공개 저장소', state: 'current', text: '<b>깨끗</b>' }],
       versions: { stable: { installer: 'v2.0.59', face: 'v2.102.0', messenger: 'v0.4.3' }, latest: { installer: 'v2.0.67' } },
       repos: [{ name: 'P01-창', branch: 'laptop', ahead: 14, dirty: 0, last: '2026-11-30 15:49' }, { name: 'P03-메신저', branch: 'main', ahead: 0, dirty: 2, last: '2026-11-14 15:32' }],
-      pending: [{ kind: '승인 대기', text: '허브 적용', where: '"적용해"' }, { kind: '결정', text: '<script>window.__xss=1</script>방문 계수기를 달지' }, { kind: '승인 대기', text: '다음 최신판 내기' }] } },
+      pending: [{ kind: '승인 대기', text: '허브 적용', where: '"적용해"' }, { kind: '결정', text: '<script>window.__xss=1</script>방문 계수기를 달지' }, { kind: '승인 대기', text: '다음 최신판 내기' }],
+      stage: { current: 2, names: ['기반', '확산', '정착', '검증', '자립', '독립'], next: [{ text: '주간 활성 설치 300 이 4주 연속', done: true }, { text: '연수 밖 유입이 절반 이상', done: false }] },
+      backup_days: ['2026-11-18', '2026-11-20', '2026-11-29', '2026-11-30', '2026-10-01'] } },
     ledger: { updated_at: new Date().toISOString(), body: { weeks: [
-      { start: '2026-11-16', end: '2026-11-22', n1: null, n2: null, n3: null, n4: null, n5: null, n6: null, n7: '10 / 5', n8: 0, n9: '0 / 0', downloads: 590 },
-      { start: '2026-11-23', end: '2026-11-29', n1: 412, n2: 31, n3: 48.5, n4: null, n5: 3.2, n6: null, n7: '10 / 4', n8: 0, n9: '2 / 0', downloads: 616 }] } },
+      { start: '2026-11-16', end: '2026-11-22', n1: null, n2: null, n3: null, n4: null, n5: null, n6: null, n7: '10 / 5', n8: 0, n9: '0 / 0', downloads: 590, accounts: 10, month_active: 5, fb_in: 0, fb_done: 0, repos: { '창': { stars: 0, downloads: 110 }, '설치 패키지': { stars: 0, downloads: 460 } } },
+      { start: '2026-11-23', end: '2026-11-29', n1: 412, n2: 31, n3: 48.5, n4: null, n5: 3.2, n6: null, n7: '10 / 4', n8: 0, n9: '2 / 0', downloads: 616, accounts: 10, month_active: 4, fb_in: 2, fb_done: 0, repos: { '창': { stars: 0, downloads: 118 }, '설치 패키지': { stars: 0, downloads: 474 }, '메신저': { stars: 0, downloads: 24 }, '허브': { stars: 0, downloads: null } } }] } },
   },
 };
 
@@ -107,15 +109,40 @@ srv.listen(0, '127.0.0.1', async () => {
   ok(await p.isVisible('#ad-dash') && await p.isHidden('#ad-login'), '관리자 → 지표 화면');
   ok(lastAuth === 'Bearer tok-1', '숫자는 로그인한 표로 읽는다(anon 키로 읽지 않는다)', String(lastAuth));
   const kp = await p.$$eval('.ad-kpi b', els => els.map(e => e.textContent));
-  ok(kp.length === 6 && kp[0] === '412' && kp[1] === '87' && kp[2] === '1,234' && kp[3] === '10' && kp[4] === '2' && kp[5] === '1', '큰 숫자 여섯', kp.join(' | '));
-  ok((await p.$$('.ad-chart rect.a')).length === 30, '30일 막대 30개');
-  ok((await text('#ad-faces')).includes('2.108.0') && (await p.$$('#ad-faces li')).length === 3, '판별 설치 목록');
+  ok(kp.length === 6 && kp[0] === '412' && kp[1] === '31' && kp[2] === '1,234' && kp[3] === '10' && kp[4] === '2' && kp[5] === '14.3MB', '숫자 칸 여섯', kp.join(' | '));
+  ok((await p.$$('.ad-kpi .ad-spark path.l')).length === 2 && (await p.$$('.ad-kpi .ad-meter')).length === 4, '숫자 칸의 작은 선 둘 · 막대 넷');
+  // 그림: 단계 · 선 그래프 · 막대 그래프 · 줄 막대 · 날짜 띠
+  ok((await p.$$('.ad-step')).length === 6 && (await text('.ad-step.now')).includes('확산') && (await p.$$('.ad-step.done')).length === 1 && (await p.$$('.ad-next li.done')).length === 1, '단계 그림: 지금 단계 · 지난 단계 · 다음 조건의 체크');
+  ok((await p.$$('#ad-daily path.line')).length === 1 && (await p.$$('#ad-daily rect.hit')).length === 30, '켠 설치: 선 하나 · 날짜 30칸');
+  ok((await p.$$('#ad-new path.col')).length === 24, '처음 본 설치: 0 이 아닌 날만 막대(24개)');
+  const colW = await p.$eval('#ad-new path.col', e => e.getBBox().width);
+  ok(colW <= 24.5, '막대 굵기는 24px 안쪽', `${colW.toFixed(1)}px`);
+  ok((await p.$$('#ad-daily .blank, #ad-new .blank')).length === 0, '자료가 있으면 빈 안내가 없다');
+  await p.hover('#ad-daily rect.hit:nth-of-type(10)'); await p.waitForTimeout(120);
+  ok(await p.isVisible('#ad-tip') && /켠 설치 \d+/.test(await text('#ad-tip')), '그래프에 올리면 그 날의 값이 뜬다', await text('#ad-tip'));
+  await p.mouse.move(5, 5); await p.waitForTimeout(80);
+  ok((await text('#ad-faces')).includes('2.108.0') && (await p.$$('#ad-faces li')).length === 3, '판별 설치: 줄 막대 셋');
+  const dl = await p.$$eval('#ad-dl li', lis => lis.map(li => li.querySelector('.nm').textContent + '=' + li.querySelector('.v').textContent));
+  ok(dl.length === 3 && dl[0] === '설치 패키지=474' && dl[2] === '메신저=24', '내려받기: 큰 것이 위 · 수가 없는 저장소는 뺀다', dl.join(' '));
+  ok((await p.$$('.ad-n')).length === 9 && (await p.$$('.ad-n.na')).length === 2 && (await p.$$('.ad-n .ad-sparkbox')).length === 7, '숫자 아홉: 그림 아홉 장(못 세는 둘은 점선 칸)');
+  ok((await p.$$('.ad-n .ad-spark')).length === 3 && (await p.$$('.ad-n .ad-sparkbox.few')).length === 4 && (await text('.ad-n:nth-child(1) .ad-sparkbox')).includes('쌓이는 중'), '숫자 아홉: 두 주 넘게 쌓인 것만 선 · 한 주뿐이면 "쌓이는 중"');
+  const dotBox = await p.$eval('.ad-kpi .ad-sparkbox .dot', e => { const r = e.getBoundingClientRect(); return [r.width, r.height]; });
+  ok(Math.abs(dotBox[0] - dotBox[1]) < 0.5 && dotBox[0] >= 8, '작은 선의 끝점은 둥글다(늘어나 찌그러지지 않는다)', dotBox.join('×'));
+  const icBox = await p.$eval('#ad-checks .ad-ic svg', e => { const r = e.getBoundingClientRect(), c = e.parentElement.getBoundingClientRect(); return [Math.abs((r.left + r.width / 2) - (c.left + c.width / 2)), Math.abs((r.top + r.height / 2) - (c.top + c.height / 2))]; });
+  ok(icBox[0] < 1.5 && icBox[1] < 1.5, '상태 등의 기호는 동그라미 가운데에 있다', icBox.map(x => x.toFixed(1)).join(','));
+  const n1 = await text('.ad-n:nth-child(1) b'), n4 = await text('.ad-n:nth-child(4) b'), n8 = await text('.ad-n:nth-child(8) b');
+  ok(n1 === '412' && n4 === '아직 못 셈' && n8 === '0', '숫자 아홉: 값 · "아직 못 셈" · 0 은 0', `${n1} | ${n4} | ${n8}`);
   const rows = await p.$$eval('#ad-ledger tbody tr', trs => trs.map(tr => [...tr.children].map(td => td.textContent)));
-  ok(rows.length === 2 && rows[0][0].startsWith('2026-11-23') && rows[0][1] === '412' && rows[0][3] === '48.5%' && rows[0][5] === '3.2일', '숫자 아홉: 최근 주가 위 · 단위', JSON.stringify(rows[0]));
-  ok(rows[0][4] === '아직 못 셈' && rows[1][1] === '아직 못 셈' && rows[1][8] === '0', '못 세는 칸은 "아직 못 셈" · 0 은 0');
-  ok((await text('#ad-overall')).includes('살펴볼 것') && (await p.$$('#ad-checks li')).length === 3, '살펴볼 곳 셋 · 전체 상태');
-  ok((await text('#ad-repos')).includes('14개') && (await text('#ad-ver')).includes('v2.0.67'), '올리지 않은 커밋 · 판 번호');
-  ok((await p.$$('#ad-todo h3')).length === 2 && (await text('#ad-todo')).includes('승인 대기 2건'), '할 일은 갈래로 묶인다');
+  ok(rows.length === 2 && rows[0][0].startsWith('2026-11-23') && rows[0][1] === '412' && rows[0][3] === '48.5%' && rows[0][5] === '3.2일' && rows[1][1] === '아직 못 셈', '표로 보기: 최근 주가 위 · 단위 · 못 세는 칸', JSON.stringify(rows[0]));
+  ok(await p.isHidden('#ad-ledger table') && (await p.$$('details.ad-tbl summary')).length === 1, '표는 접혀 있다(「표로 보기」)');
+  ok((await text('#ad-overall')).includes('살펴볼 것') && (await p.$$('#ad-overall svg')).length === 1, '전체 상태: 색 + 기호 + 글');
+  const lights = await p.$$eval('#ad-checks .ad-light', ls => ls.map(l => l.querySelector('.ad-ic').className + '|' + l.querySelector('span:last-child').textContent));
+  ok(lights.length === 3 && lights[1].includes('warning') && lights[1].includes('살펴볼 것') && lights.every(l => /svg|ad-ic/.test(l)), '상태 등 셋: 색만이 아니라 글도 함께', lights[1]);
+  ok((await p.$$('.ad-days i')).length === 14 && (await p.$$('.ad-days i.on')).length === 4 && (await text('.ad-daylb')).includes('14일 가운데 4일'), '백업 날짜 띠: 14칸 가운데 4일(14일 밖의 날은 세지 않는다)');
+  const rp = await p.$$eval('#ad-repos li', lis => lis.map(li => li.querySelector('.v').textContent));
+  ok(rp.join(',') === '14,0' && (await text('#ad-ver')).includes('v2.0.67'), '올리지 않은 커밋: 줄 막대 · 판 번호', rp.join(','));
+  const cols = await p.$$eval('#ad-todo .ad-col h3', hs => hs.map(h => h.textContent));
+  ok(cols.length === 2 && cols[0] === '승인 대기2' && (await p.$$('#ad-todo .ad-task')).length === 3, '할 일: 갈래별 칸과 개수', cols.join(' '));
   // 자료는 글자로만: 꾸밈 글자가 그대로 보이고 실행되지 않는다
   ok((await p.evaluate(() => window.__xss)) === undefined && (await p.$$('#ad-dash script, #ad-dash img, #ad-checks b b')).length === 0, '자료의 꾸밈 · 스크립트는 실행되지 않는다(글자로만 넣는다)');
   ok((await text('#ad-todo')).includes('<script>') && (await text('#ad-checks')).includes('<b>깨끗</b>'), '꾸밈 글자가 글자 그대로 보인다');
@@ -137,7 +164,8 @@ srv.listen(0, '127.0.0.1', async () => {
   // 6 아직 아무것도 없을 때(설치 0 · 노트북 요약 없음)
   dash = 'empty'; await p.fill('#ad-mail', 'admin@example.com'); await p.click('#ad-send'); await p.waitForTimeout(200);
   await p.fill('#ad-code', '111111'); await p.click('#ad-enter'); await p.waitForTimeout(450);
-  ok((await text('#ad-daily')).includes('아직 기록이 없습니다') && (await text('#ad-ledger')).includes('아직 장부를 올리지') && (await text('#ad-todo')).includes('아직 요약을 올리지'), '빈 상태의 안내 셋');
+  ok((await text('#ad-daily .blank')).includes('나간 뒤부터 쌓입니다') && (await text('#ad-nine')).includes('아직 장부를 올리지') && (await text('#ad-todo')).includes('아직 요약을 올리지'), '빈 상태의 안내 셋');
+  ok((await p.$$('#ad-daily path.line, #ad-new path.col')).length === 0 && (await p.$$('#ad-daily line.base')).length === 1 && await p.isHidden('#ad-stage'), '빈 상태: 축만 그리고 선 · 막대는 없다 · 단계 그림은 숨는다');
   const kp0 = await p.$$eval('.ad-kpi b', els => els.map(e => e.textContent));
   ok(kp0[0] === '0' && kp0[2] === '0', '0 은 "아직 못 셈"이 아니라 0 으로 보인다', kp0.join(' | '));
   await p.screenshot({ path: path.join(out, 'admin-empty.png'), fullPage: true });
