@@ -210,7 +210,7 @@
       // 자주 묻는 질문
       'faq.h': 'Questions',
       'faq.1q': 'Do I need a paid subscription?', 'faq.1a': 'Yes. IRIS does not make an AI of its own; it runs Claude Code and Codex with the Claude or ChatGPT subscription you already have. IRIS itself is free.',
-      'faq.2q': 'Where do my files and conversations go?', 'faq.2a': 'They stay on your PC. The IRIS window, relay and installer send nothing out of it. What an agent exchanges with its AI company follows that agent’s own policy.',
+      'faq.2q': 'Where do my files and conversations go?', 'faq.2a': 'They stay on your PC. IRIS does not send your files or conversations out of it. The only thing the IRIS window sends by itself is a random install number and its version numbers, once a day when it checks for a new version and notices; you can turn that off in Settings. What an agent exchanges with its AI company follows that agent’s own policy.',
       'faq.3q': 'How do I uninstall?', 'faq.3a': 'Delete the C:\\IRIS folder and the desktop shortcut. Nothing is written to the registry or system folders.',
       'faq.4q': 'Does it run on macOS or Linux?', 'faq.4a': 'Only Windows 10/11 64-bit for now. Other systems are planned, without a date.',
       'faq.5q': 'Will it conflict with an existing Claude Code install?', 'faq.5a': 'No. IRIS uses its own copy inside its folder and leaves existing installs and settings alone.',
@@ -321,7 +321,7 @@
       'p.hashnote': 'To check that the file matches the original, run this in PowerShell and compare the result with the value above.',
       'p.privacy': 'Privacy policy',
       // 처리방침 쪽
-      'priv.title': 'IRIS — Privacy', 'priv.h': 'IRIS Messenger privacy policy',
+      'priv.title': 'IRIS — Privacy', 'priv.h': 'IRIS privacy policy',
     },
   };
   const KEY = 'iris.site.lang';
