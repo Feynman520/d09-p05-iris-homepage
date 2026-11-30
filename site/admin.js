@@ -191,7 +191,7 @@
       svg.appendChild(hit);
     });
     box.appendChild(svg);
-    if (!any) box.appendChild(el('div', 'blank', blank));
+    if (!any) { var bl = el('div', 'blank'); bl.appendChild(el('span', null, blank)); box.appendChild(bl); }
   }
 
   /** 줄 막대: rows = [{name, sub, v}] — 큰 것이 위. 값은 막대 끝 옆에. */
@@ -272,8 +272,9 @@
     // 숫자 칸 여섯
     var k = clear($('ad-kpis'));
     var act = daily.map(function (x) { return x.active; }), nw = daily.map(function (x) { return x['new']; });
-    kpi(k, { label: '주간 활성 설치', value: ins.active_7d, sub: '지난 7일에 켠 설치', viz: spark(act) });
-    kpi(k, { label: '새로 본 설치', value: ins.new_7d, sub: '지난 7일', viz: spark(nw) });
+    var some = function (a) { return a.some(function (x) { return x > 0; }); };   // 전부 0 이면 선을 그리지 않는다(평평한 선이 "변화 없음"으로 읽히지 않게)
+    kpi(k, { label: '주간 활성 설치', value: ins.active_7d, sub: '지난 7일에 켠 설치', viz: some(act) ? spark(act) : null });
+    kpi(k, { label: '새로 본 설치', value: ins.new_7d, sub: '지난 7일', viz: some(nw) ? spark(nw) : null });
     kpi(k, { label: '지금까지 본 설치', value: ins.total, sub: '오늘 ' + num(ins.active_today) + ' · 30일 ' + num(ins.active_30d), viz: isNum(ins.total) && ins.total > 0 ? meter(ins.active_30d / ins.total * 100, 'current', '30일 안에 켠 비율') : null });
     kpi(k, { label: '계정', value: acc.total, sub: '이달 접속 ' + num(acc.month_active) + ' · 메신저', viz: isNum(acc.total) && acc.total > 0 ? meter(acc.month_active / acc.total * 100, 'current', '이달 접속한 비율') : null });
     kpi(k, { label: '열린 의견', value: fb.open, sub: '전체 ' + num(fb.total) + ' · 지난 7일 ' + num(fb.in_7d), viz: isNum(fb.total) && fb.total > 0 ? meter((fb.total - fb.open) / fb.total * 100, fb.open ? 'warning' : 'current', '처리한 비율') : null });

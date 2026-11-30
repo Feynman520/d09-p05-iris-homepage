@@ -166,6 +166,7 @@ srv.listen(0, '127.0.0.1', async () => {
   await p.fill('#ad-code', '111111'); await p.click('#ad-enter'); await p.waitForTimeout(450);
   ok((await text('#ad-daily .blank')).includes('나간 뒤부터 쌓입니다') && (await text('#ad-nine')).includes('아직 장부를 올리지') && (await text('#ad-todo')).includes('아직 요약을 올리지'), '빈 상태의 안내 셋');
   ok((await p.$$('#ad-daily path.line, #ad-new path.col')).length === 0 && (await p.$$('#ad-daily line.base')).length === 1 && await p.isHidden('#ad-stage'), '빈 상태: 축만 그리고 선 · 막대는 없다 · 단계 그림은 숨는다');
+  ok((await p.$$('.ad-kpi .ad-sparkbox')).length === 0, '빈 상태: 전부 0 인 작은 선은 그리지 않는다');
   const kp0 = await p.$$eval('.ad-kpi b', els => els.map(e => e.textContent));
   ok(kp0[0] === '0' && kp0[2] === '0', '0 은 "아직 못 셈"이 아니라 0 으로 보인다', kp0.join(' | '));
   await p.screenshot({ path: path.join(out, 'admin-empty.png'), fullPage: true });
