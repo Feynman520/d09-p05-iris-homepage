@@ -8,12 +8,12 @@
   const CONFIG = {
     repos: {
       face: 'Feynman520/d06-p02-iris-face',
-      messenger: 'Feynman520/d06-p04-iris-messenger',
+      cowork: 'Feynman520/d06-p04-iris-messenger',
       installer: 'Feynman520/d09-p03-iris-installer',
     },
     fallback: {
       face: { version: 'v2.102.0' },
-      messenger: { version: 'v0.4.3' },
+      cowork: { version: 'v0.4.3' },
       installer: { version: 'v2.0.59', bytes: 593563124, date: '2026-11-11', asset: 'IRIS-Setup_v2.0.59_2026-11-10.zip',
         url: 'https://github.com/Feynman520/d09-p03-iris-installer/releases/download/iris-installer--v2.0.59/IRIS-Setup_v2.0.59_2026-11-10.zip', // 첨부 직접 주소(단추를 누르면 바로 내려받기)
         page: 'https://github.com/Feynman520/d09-p03-iris-installer/releases/tag/iris-installer--v2.0.59', // 릴리스 노트 쪽
@@ -64,7 +64,7 @@
       'fb.title': 'IRIS — Send feedback', 'fb.h': 'Send feedback', 'fb.sub': 'No sign-in needed. Only the developer reads it.',
       'fb.k0': 'Something broke', 'fb.k1': 'Could be better', 'fb.k2': 'Feature idea', 'fb.k3': 'Anything else',
       'fb.k1s': 'Better', 'fb.k2s': 'Idea', 'fb.k3s': 'Other',
-      'fb.where': 'Where', 'fb.w0': 'Choose', 'fb.w1': 'Installing', 'fb.w2': 'IRIS window', 'fb.w3': 'Messenger', 'fb.w4': 'This website', 'fb.w5': 'Not sure',
+      'fb.where': 'Where', 'fb.w0': 'Choose', 'fb.w1': 'Installing', 'fb.w2': 'IRIS window', 'fb.w3': 'IRIS Cowork', 'fb.w4': 'This website', 'fb.w5': 'Not sure',
       'fb.body': 'Message', 'fb.help': 'The first line becomes the title.',
       'fb.tip': '<b>Stuck while installing?</b> The installer’s “Report to the developer” button is faster. If you already closed it, write here.',
       'fb.info': 'Sent along', 'fb.mail': 'Email for a reply · optional',
@@ -119,7 +119,7 @@
       'ws.5b': 'Agent', 'ws.5d': 'Choose between Claude Code and Codex.',
       'ws.6b': 'Model and thinking depth', 'ws.6d': 'The same choices as the terminal, passed only as start options.',
       'ws.7b': 'Request box', 'ws.7d': 'Ask with text, voice, photos or files. Voice is processed only on your PC.',
-      'feat.6b': 'Extension modules', 'feat.6s': 'Pick official modules in settings and install them. The first is IRIS Messenger, for sending text and files between people with end-to-end encryption.',
+      'feat.6b': 'Extension modules', 'feat.6s': 'Pick official modules in settings and install them. The first is IRIS Cowork, for sending text and files between people with end-to-end encryption.',
       // 내려받기
       'dl.h': 'Download', 'dl.btn': 'Download IRIS', 'dl.all': 'All releases',
       // 그림 B1 설치 흐름 띠
@@ -177,7 +177,7 @@
       'in.r1': 'The base the agents and the window run on. Bundled, so nothing else is installed.',
       'in.r2': 'The agents that do the work. Codex is bundled; Claude Code is downloaded in the “Connect accounts” step. Both log in with your own subscription.',
       'in.r3t': 'Account relay and usage screen', 'in.r3': 'A small server that lets several subscription accounts be used from one window, and a per-account usage screen (the battery in the IRIS window header). Both work only inside your PC.',
-      'in.r4t': 'IRIS window', 'in.r4': 'The desktop app that steers several sessions from one window. The first extension module, Messenger, comes with it.',
+      'in.r4t': 'IRIS window', 'in.r4': 'The desktop app that steers several sessions from one window. The first extension module, IRIS Cowork, comes with it.',
       'in.r6t': 'Document automation tools', 'in.r6': 'Tool servers for Hangul, Excel, PowerPoint, Word and PDF. On a PC without Hancom or Office they wait as “parked” and switch on once installed.',
       'in.r5t': 'Rule files and the handoff note', 'in.r5': 'The installer finishes the rules and tool setup and leaves a handoff note. On first run the assistant reads it, asks about your work and makes your work folders with you.',
       'in.r7t': 'Ontology tools', 'in.r7': 'Read your folders and rule files to build the map of your work, and let the assistant ask that map about locations, originals and links. The map can also be viewed as a single page.',
@@ -187,7 +187,7 @@
       'comp.h': 'Components and news',
       'comp.lead': 'The current version of each part is read fresh from GitHub on every visit. Below is the road IRIS has taken so far, newest first.',
       'comp.now': 'Now',
-      'comp.face': 'IRIS window', 'comp.messenger': 'Messenger', 'comp.installer': 'Installer package',
+      'comp.face': 'IRIS window', 'comp.cowork': 'IRIS Cowork', 'comp.installer': 'Installer package',
       'comp.none': 'No release notes yet.', 'comp.nover': 'No release yet',
       'comp.cur': 'Current stable',
       'comp.t1v': 'Stable 2.0.59 · window 2.102.0', 'comp.t1h': 'A new tools screen',
@@ -202,7 +202,7 @@
       'comp.t5p': 'A new PC starts by making your own folders, and the map of your work appears as role characters and a folder tree.',
       'comp.t6h': 'Agents keep themselves up to date',
       'comp.t6p': 'Claude Code and Codex update themselves to the newest version.',
-      'comp.t7v': 'Messenger 0.1', 'comp.t7h': 'First module: IRIS Messenger',
+      'comp.t7v': 'IRIS Cowork 0.1', 'comp.t7h': 'First module: IRIS Cowork',
       'comp.t7p': 'People exchange messages and files with end-to-end encryption, right inside the IRIS window.',
       'comp.t8h': 'One zip installs everything',
       'comp.t8p': 'Double-click one zip on a fresh Windows PC with nothing installed, and the whole IRIS system installs to the end.',
@@ -217,7 +217,7 @@
       'faq.6q': 'A new version came out — do I reinstall?', 'faq.6a': 'No. Settings → Update in the IRIS window brings everything up to date in one step, and running a new zip also shows “Start update”. Either way your files, settings and logins stay. Only moving from 1.x to 2.0 needs a fresh install (existing files are kept).',
       'faq.7q': 'Is a ChatGPT subscription alone enough?', 'faq.7a': 'Yes. Pick only ChatGPT in the installer and Codex takes the lead. Claude Code is installed too, so the IRIS window shows both Claude and Codex buttons from the start; if you get a Claude subscription later, just add the account in the usage screen.',
       'faq.8q': 'I have several subscription accounts — how do I use them?', 'faq.8a': 'Add your accounts in the usage screen (the battery) in the IRIS window header. You can mix Claude and ChatGPT accounts; when one reaches its limit, work carries on with the next. Each account’s remaining usage is shown separately.',
-      'foot.card': 'Digital card', 'foot.installer': 'Installer', 'foot.face': 'IRIS window', 'foot.messenger': 'Messenger', 'foot.privacy': 'Privacy',
+      'foot.card': 'Digital card', 'foot.installer': 'Installer', 'foot.face': 'IRIS window', 'foot.cowork': 'IRIS Cowork', 'foot.privacy': 'Privacy',
       // 설치 안내 쪽
       'inst.title': 'IRIS — Install guide', 'crumb.home': 'IRIS', 'inst.h': 'Install guide',
       'inst.lead': 'How to download and install IRIS, move to a new version, and remove it. While installing you decide only two things: which subscriptions you have, and the login. This page follows the stable build (the big button); where the latest build differs, it says so on the spot.',
@@ -244,7 +244,7 @@
       'inst.s6h': '⑤ Confirm', 'inst.s6': 'Shows the subscriptions you chose and a note that work folders are made by interview after installation. This is everything you decide before installing; press “Install like this” and the installer carries on alone.',
       'inst.s7h': '⑥ Installing', 'inst.s7': 'Nine jobs run in order without the internet — unpacking the bundled programs, environment variables, base folders and rule files, work folders, the Python environment, agent hookups, relay preparation, the index cards, and checks. The progress bar shows the current job, and if something stops, the error code and the reason appear right there. “Retry” starts again from that step and deletes nothing already made. It takes a few minutes; please keep the window open.',
       'inst.s8h': '⑦ Connect accounts', 'inst.s8': 'The internet is used from here. Logging in to your subscription is the only thing you do yourself, and three things happen in order.',
-      'inst.s9h': '⑧ Done', 'inst.s9': 'A five-part report is shown — what was intended, the safety of existing files, the result, what the remaining items mean, and what to do next (the same text is saved in <code>C:\\IRIS\\_agent\\setup\\설치보고-*.md</code>). “Remaining items” are not faults: they are features that wait for a program this PC does not have yet (Edge, Excel or Word, for example). Press “Open IRIS” and the IRIS window appears. After it opens, a card about signing in to the messenger shows once — choose “Open messenger” to do it now or “Later” to skip.<span class=\"pre-note\"><b>In the latest build</b> the messenger is not installed along with IRIS, so this card does not appear. If you want the messenger, install it from Settings → Extension modules in the IRIS window.</span>',
+      'inst.s9h': '⑧ Done', 'inst.s9': 'A five-part report is shown — what was intended, the safety of existing files, the result, what the remaining items mean, and what to do next (the same text is saved in <code>C:\\IRIS\\_agent\\setup\\설치보고-*.md</code>). “Remaining items” are not faults: they are features that wait for a program this PC does not have yet (Edge, Excel or Word, for example). Press “Open IRIS” and the IRIS window appears. After it opens, a card about signing in to the cowork shows once — choose “Open cowork” to do it now or “Later” to skip.<span class=\"pre-note\"><b>In the latest build</b> the cowork is not installed along with IRIS, so this card does not appear. If you want the cowork, install it from Settings → Extension modules in the IRIS window.</span>',
       'inst.updh': 'Updating',
       'inst.upd': 'Versions come out on two tracks. Whichever way you update, your files, settings and logins are kept.',
       'inst.upd1x': 'If you were on 1.x: 2.0 installs differently, so it is a fresh install. Leave your existing files where they are, download the new zip from the home page and follow this page in order (get and run → the installer screens).',
@@ -387,7 +387,7 @@
     const rp = document.getElementById('dl-pre-relpage'); if (rp && p.page) rp.href = p.page;
   }
 
-  const PARTS = ['face', 'messenger', 'installer'];
+  const PARTS = ['face', 'cowork', 'installer'];
   const compData = {}; // 부품별 { version, date, note(한 줄), notes(전문) } — fallback 으로 시작, 성공한 fetch 로만 덮어씀
   for (const key of PARTS) compData[key] = { version: CONFIG.fallback[key].version || null, date: null, note: null, notes: null };
 

@@ -1,6 +1,6 @@
 /* IRIS homepage · © 2026 Sejun Ham (함세준) · MIT · https://feynman520.github.io/card/#home */
 /* 관리 화면(/admin) — 관리자 한 사람이 IRIS 의 숫자를 한눈에 보는 쪽. 메뉴에 걸지 않고 검색에도 내놓지 않는다.
-   들어가기 = IRIS 공용 DB(P08 허브 Supabase)의 이메일 인증번호 로그인(메신저와 같은 방식). 새 계정은 만들지 않는다(create_user:false).
+   들어가기 = IRIS 공용 DB(P08 허브 Supabase)의 이메일 인증번호 로그인(IRIS Cowork와 같은 방식). 새 계정은 만들지 않는다(create_user:false).
    읽기 = 함수 admin_dashboard() 하나. 서버가 "관리자 명단에 있는 계정인가"를 본다(P08 server/migrations/0007_admin.sql) —
    이 파일에는 누가 관리자인지 적혀 있지 않고, 여기의 anon 키로는 로그인 없이 아무 숫자도 읽을 수 없다.
    화면에 넣는 자료는 모두 글자(textContent)와 직접 만든 도형으로만 넣는다. 로그인 표는 이 탭이 열려 있는 동안만 둔다(sessionStorage).
@@ -276,7 +276,7 @@
     kpi(k, { label: '주간 활성 설치', value: ins.active_7d, sub: '지난 7일에 켠 설치', viz: some(act) ? spark(act) : null });
     kpi(k, { label: '새로 본 설치', value: ins.new_7d, sub: '지난 7일', viz: some(nw) ? spark(nw) : null });
     kpi(k, { label: '지금까지 본 설치', value: ins.total, sub: '오늘 ' + num(ins.active_today) + ' · 30일 ' + num(ins.active_30d), viz: isNum(ins.total) && ins.total > 0 ? meter(ins.active_30d / ins.total * 100, 'current', '30일 안에 켠 비율') : null });
-    kpi(k, { label: '계정', value: acc.total, sub: '이달 접속 ' + num(acc.month_active) + ' · 메신저', viz: isNum(acc.total) && acc.total > 0 ? meter(acc.month_active / acc.total * 100, 'current', '이달 접속한 비율') : null });
+    kpi(k, { label: '계정', value: acc.total, sub: '이달 접속 ' + num(acc.month_active) + ' · IRIS Cowork', viz: isNum(acc.total) && acc.total > 0 ? meter(acc.month_active / acc.total * 100, 'current', '이달 접속한 비율') : null });
     kpi(k, { label: '열린 의견', value: fb.open, sub: '전체 ' + num(fb.total) + ' · 지난 7일 ' + num(fb.in_7d), viz: isNum(fb.total) && fb.total > 0 ? meter((fb.total - fb.open) / fb.total * 100, fb.open ? 'warning' : 'current', '처리한 비율') : null });
     var pct = isNum(d.db_bytes) ? d.db_bytes / (500 * 1048576) * 100 : null;
     kpi(k, { label: 'DB 사용', value: pct == null ? null : (d.db_bytes / 1048576).toFixed(1) + 'MB', sub: '무료 한도 500MB · 공지 ' + num((d.notices || {}).live), viz: pct == null ? null : meter(pct, pct >= 90 ? 'error' : pct >= 70 ? 'warning' : 'current', 'DB 사용 ' + Math.round(pct) + '%') });

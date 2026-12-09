@@ -32,14 +32,14 @@ const DASH = {
       made_at: new Date().toISOString(), overall: 'warning',
       checks: [{ group: '허브 백업', name: '받기', state: 'current', text: '마지막 성공 3시간 전' }, { group: '허브 백업', name: '드라이브 사본', state: 'warning', text: '마지막 올림 4일 전' },
         { group: '공개 금지 검사', name: '공개 저장소', state: 'current', text: '<b>깨끗</b>' }],
-      versions: { stable: { installer: 'v2.0.59', face: 'v2.102.0', messenger: 'v0.4.3' }, latest: { installer: 'v2.0.67' } },
-      repos: [{ name: 'P01-창', branch: 'laptop', ahead: 14, dirty: 0, last: '2026-11-30 15:49' }, { name: 'P03-메신저', branch: 'main', ahead: 0, dirty: 2, last: '2026-11-14 15:32' }],
+      versions: { stable: { installer: 'v2.0.59', face: 'v2.102.0', cowork: 'v0.4.3' }, latest: { installer: 'v2.0.67' } },
+      repos: [{ name: 'P01-창', branch: 'laptop', ahead: 14, dirty: 0, last: '2026-11-30 15:49' }, { name: 'P03-IRIS Cowork', branch: 'main', ahead: 0, dirty: 2, last: '2026-11-14 15:32' }],
       pending: [{ kind: '승인 대기', text: '허브 적용', where: '"적용해"' }, { kind: '결정', text: '<script>window.__xss=1</script>방문 계수기를 달지' }, { kind: '승인 대기', text: '다음 최신판 내기' }],
       stage: { current: 2, names: ['기반', '확산', '정착', '검증', '자립', '독립'], next: [{ text: '주간 활성 설치 300 이 4주 연속', done: true }, { text: '연수 밖 유입이 절반 이상', done: false }] },
       backup_days: ['2026-11-18', '2026-11-20', '2026-11-29', '2026-11-30', '2026-10-01'] } },
     ledger: { updated_at: new Date().toISOString(), body: { weeks: [
       { start: '2026-11-16', end: '2026-11-22', n1: null, n2: null, n3: null, n4: null, n5: null, n6: null, n7: '10 / 5', n8: 0, n9: '0 / 0', downloads: 590, accounts: 10, month_active: 5, fb_in: 0, fb_done: 0, repos: { '창': { stars: 0, downloads: 110 }, '설치 패키지': { stars: 0, downloads: 460 } } },
-      { start: '2026-11-23', end: '2026-11-29', n1: 412, n2: 31, n3: 48.5, n4: null, n5: 3.2, n6: null, n7: '10 / 4', n8: 0, n9: '2 / 0', downloads: 616, accounts: 10, month_active: 4, fb_in: 2, fb_done: 0, repos: { '창': { stars: 0, downloads: 118 }, '설치 패키지': { stars: 0, downloads: 474 }, '메신저': { stars: 0, downloads: 24 }, '허브': { stars: 0, downloads: null } } }] } },
+      { start: '2026-11-23', end: '2026-11-29', n1: 412, n2: 31, n3: 48.5, n4: null, n5: 3.2, n6: null, n7: '10 / 4', n8: 0, n9: '2 / 0', downloads: 616, accounts: 10, month_active: 4, fb_in: 2, fb_done: 0, repos: { '창': { stars: 0, downloads: 118 }, '설치 패키지': { stars: 0, downloads: 474 }, 'IRIS Cowork': { stars: 0, downloads: 24 }, '허브': { stars: 0, downloads: null } } }] } },
   },
 };
 
@@ -123,7 +123,7 @@ srv.listen(0, '127.0.0.1', async () => {
   await p.mouse.move(5, 5); await p.waitForTimeout(80);
   ok((await text('#ad-faces')).includes('2.108.0') && (await p.$$('#ad-faces li')).length === 3, '판별 설치: 줄 막대 셋');
   const dl = await p.$$eval('#ad-dl li', lis => lis.map(li => li.querySelector('.nm').textContent + '=' + li.querySelector('.v').textContent));
-  ok(dl.length === 3 && dl[0] === '설치 패키지=474' && dl[2] === '메신저=24', '내려받기: 큰 것이 위 · 수가 없는 저장소는 뺀다', dl.join(' '));
+  ok(dl.length === 3 && dl[0] === '설치 패키지=474' && dl[2] === 'IRIS Cowork=24', '내려받기: 큰 것이 위 · 수가 없는 저장소는 뺀다', dl.join(' '));
   ok((await p.$$('.ad-n')).length === 9 && (await p.$$('.ad-n.na')).length === 2 && (await p.$$('.ad-n .ad-sparkbox')).length === 7, '숫자 아홉: 그림 아홉 장(못 세는 둘은 점선 칸)');
   ok((await p.$$('.ad-n .ad-spark')).length === 3 && (await p.$$('.ad-n .ad-sparkbox.few')).length === 4 && (await text('.ad-n:nth-child(1) .ad-sparkbox')).includes('쌓이는 중'), '숫자 아홉: 두 주 넘게 쌓인 것만 선 · 한 주뿐이면 "쌓이는 중"');
   const dotBox = await p.$eval('.ad-kpi .ad-sparkbox .dot', e => { const r = e.getBoundingClientRect(); return [r.width, r.height]; });
