@@ -62,6 +62,7 @@
       <li>공개 열쇠(public key) — 메시지 암호화에 쓰이며, 그 자체로는 메시지를 열 수 없습니다.</li>
       <li>친구 관계 — 누가 누구와 연결되어 있는지(수락된 관계, 대기 중인 관계, 차단 관계). 두 사용자의 번호(uuid)를 모두 아는 사람은 그 둘이 연결되어 있는지를 서버에 물어 알아낼 수 있습니다. 사용자 번호는 서로 친구를 맺은 상대와 서버 운영자만 알 수 있습니다.</li>
       <li>메시지를 보내고 받은 시각(발신 시각·수신 시각) — "누가 누구에게 언제 몇 번 보냈는지"에 해당하는 메타데이터.</li>
+      <li>메시지의 종류 — 서버는 편지마다 그것이 글인지, 파일인지, 협업 편지(각자의 아이리스끼리 주고받는 편지)인지를 압니다. 내용은 다른 편지와 똑같이 암호문이며 서버는 읽지 못합니다.</li>
     </ul>
 
     <h2>IRIS Cowork — 절대 수집하지 않는 것</h2>
@@ -133,6 +134,7 @@
       <li>Public key — used to encrypt messages; on its own it cannot open any message.</li>
       <li>Friend relations — who is connected to whom (accepted, pending, blocked). Anyone who knows both users' ids (uuid) can ask the server whether the two are connected. A user's id is known only to their friends and to the hub operator.</li>
       <li>Send and receive times of messages — the metadata of who sent to whom, when, and how often.</li>
+      <li>The kind of each message — the server knows whether a message is text, a file, or a cowork message (one exchanged between each person's IRIS). Its content is ciphertext like any other message, and the server cannot read it.</li>
     </ul>
 
     <h2>IRIS Cowork — what is never collected</h2>
